@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto & Grind - Italian Fine Dining Meets Gourmet Smash Burgers</title>
+    
+    <!-- Bootstrap 3.4.1 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+
+/* CSS Variables for Color Palette */
+:root {
+  --deep-olive: #3A5A40;
+  --burnt-terracotta: #A44A3F;
+  --off-white: #F8F9FA;
+  --dark-text: #2C2C2C;
+  --light-overlay: rgba(58, 90, 64, 0.85);
+  --navbar-bg: #0A0A0A;
+  --copper-accent: #D4A373;
+}
+
+/* Global Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--off-white);
+  color: var(--dark-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.App {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   NAVBAR STYLES (GRILLOS DESIGN)
+   =========================== */
+.custom-navbar {
+  background-color: var(--navbar-bg);
+  border: none;
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.custom-navbar.navbar-scrolled {
+  padding: 15px 0;
+  background-color: rgba(10, 10, 10, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Left: Order Button */
+.navbar-left {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.order-now-btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--copper-accent);
+  background-color: transparent;
+  border: 2px solid var(--copper-accent);
+  border-radius: 50px;
+  padding: 12px 35px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.order-now-btn:hover {
+  background-color: var(--copper-accent);
+  color: var(--navbar-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(212, 163, 115, 0.4);
+}
+
+/* Center: Brand */
+.navbar-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.navbar-brand-centered {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--copper-accent);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.navbar-brand-centered:hover .brand-name {
+  color: #E8C4A0;
+}
+
+.brand-subtitle {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--off-white);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Right: Hamburger Menu */
+.navbar-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hamburger-menu {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-line {
+  width: 30px;
+  height: 3px;
+  background-color: var(--copper-accent);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.hamburger-menu:hover .hamburger-line {
+  background-color: #E8C4A0;
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background-color: rgba(10, 10, 10, 0.98);
+  z-index: 2000;
+  transition: right 0.4s ease;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+  padding: 80px 40px;
+}
+
+.mobile-menu-overlay.active {
+  right: 0;
+}
+
+.close-menu {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  font-size: 40px;
+  color: var(--copper-accent);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close-menu:hover {
+  color: #E8C4A0;
+}
+
+.mobile-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-menu-list li {
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideIn 0.5s forwards;
+}
+
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(1) { animation-delay: 0.1s; }
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(2) { animation-delay: 0.2s; }
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(3) { animation-delay: 0.3s; }
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(4) { animation-delay: 0.4s; }
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu-list li a {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--off-white);
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+}
+
+.mobile-menu-list li a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--copper-accent);
+  transition: width 0.3s ease;
+}
+
+.mobile-menu-list li a:hover {
+  color: var(--copper-accent);
+}
+
+.mobile-menu-list li a:hover::after {
+  width: 100%;
+}
+
+/* ===========================
+   HERO SECTION STYLES
+   =========================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(58, 90, 64, 0.7) 0%,
+    rgba(164, 74, 63, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--off-white);
+  letter-spacing: 3px;
+  line-height: 1.2;
+  margin-bottom: 50px;
+  text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7);
+  text-transform: uppercase;
+}
+
+.cta-button {
+  width: 220px;
+  height: 60px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--off-white);
+  background-color: var(--burnt-terracotta);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(164, 74, 63, 0.4);
+}
+
+.cta-button:hover {
+  background-color: #8A3D34;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(164, 74, 63, 0.6);
+}
+
+.cta-button:active {
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   SECTION TITLE STYLES
+   =========================== */
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--deep-olive);
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 60px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: var(--burnt-terracotta);
+}
+
+/* ===========================
+   FEATURED MENU STYLES
+   =========================== */
+.featured-menu-section {
+  padding: 100px 0;
+  background-color: var(--off-white);
+}
+
+.menu-grid {
+  margin-top: 40px;
+}
+
+.menu-column {
+  padding: 0 15px;
+  margin-bottom: 40px;
+}
+
+.menu-card {
+  background-color: #FFFFFF;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s ease;
+  height: 100%;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.menu-card-header {
+  padding: 30px 30px 20px 30px;
+  background: linear-gradient(135deg, var(--deep-olive), #2C4530);
+}
+
+.menu-card-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--off-white);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.title-underline {
+  width: 60px;
+  height: 3px;
+  background-color: var(--burnt-terracotta);
+}
+
+.menu-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card-content {
+  padding: 35px 30px;
+}
+
+.menu-description {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #555555;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.menu-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-highlights li {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--deep-olive);
+  padding: 12px 0;
+  border-bottom: 1px solid #E0E0E0;
+  position: relative;
+  padding-left: 25px;
+}
+
+.menu-highlights li:last-child {
+  border-bottom: none;
+}
+
+.menu-highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--burnt-terracotta);
+  font-weight: 700;
+}
+
+/* ===========================
+   ABOUT US STYLES
+   =========================== */
+.about-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #E8F0E8 0%, var(--off-white) 100%);
+}
+
+.story-content {
+  padding: 40px 50px;
+  background-color: #FFFFFF;
+  border-left: 5px solid var(--burnt-terracotta);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.story-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #444444;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.highlight-text {
+  font-size: 20px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--deep-olive);
+  padding: 25px 0;
+  border-top: 2px solid #E0E0E0;
+  border-bottom: 2px solid #E0E0E0;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.story-attribution {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--burnt-terracotta);
+  text-align: right;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+/* ===========================
+   GALLERY STYLES
+   =========================== */
+.gallery-section {
+  padding: 100px 0;
+  background-color: #FAFAFA;
+}
+
+.gallery-grid {
+  margin-top: 40px;
+}
+
+.gallery-item-wrapper {
+  padding: 15px;
+  margin-bottom: 30px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  height: 350px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.gallery-item:hover .gallery-image {
+  transform: scale(1.15);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    to top,
+    rgba(58, 90, 64, 0.95) 0%,
+    transparent 100%
+  );
+  padding: 30px 20px;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  transform: translateY(0);
+}
+
+.gallery-caption {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--off-white);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ===========================
+   REVIEWS STYLES
+   =========================== */
+.reviews-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--deep-olive) 0%, #2C4530 100%);
+}
+
+.reviews-section .section-title {
+  color: var(--off-white);
+}
+
+.reviews-section .section-title::after {
+  background-color: var(--burnt-terracotta);
+}
+
+.review-card {
+  background-color: #FFFFFF;
+  padding: 40px 30px;
+  margin: 20px 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.stars {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.star {
+  font-size: 24px;
+  color: var(--burnt-terracotta);
+  margin: 0 3px;
+}
+
+.review-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: #555555;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+.review-author {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--deep-olive);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.review-location {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #888888;
+  margin-bottom: 0;
+}
+
+/* ===========================
+   FOOTER STYLES
+   =========================== */
+.footer {
+  background-color: #1A1A1A;
+  color: #CCCCCC;
+  padding: 60px 0 30px 0;
+}
+
+.footer-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--burnt-terracotta);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #AAAAAA;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #333333;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  color: #888888;
+  margin: 0;
+}
+
+/* ===========================
+   RESPONSIVE STYLES
+   =========================== */
+@media (max-width: 991px) {
+  .hero-title {
+    font-size: 56px;
+  }
+
+  .section-title {
+    font-size: 40px;
+  }
+
+  .menu-card-title {
+    font-size: 30px;
+  }
+
+  .gallery-item {
+    height: 300px;
+  }
+
+  .brand-name {
+    font-size: 36px;
+    letter-spacing: 6px;
+  }
+
+  .brand-subtitle {
+    font-size: 10px;
+  }
+
+  .navbar-container {
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: 42px;
+    margin-bottom: 40px;
+  }
+
+  .cta-button {
+    width: 200px;
+    height: 55px;
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 34px;
+    margin-bottom: 40px;
+  }
+
+  .featured-menu-section,
+  .about-section,
+  .gallery-section,
+  .reviews-section {
+    padding: 60px 0;
+  }
+
+  .menu-card-title {
+    font-size: 28px;
+  }
+
+  .menu-card-content {
+    padding: 25px 20px;
+  }
+
+  .story-content {
+    padding: 30px 25px;
+  }
+
+  .story-text {
+    font-size: 16px;
+  }
+
+  .highlight-text {
+    font-size: 18px;
+  }
+
+  .gallery-item {
+    height: 250px;
+  }
+
+  .review-card {
+    min-height: auto;
+    margin-bottom: 20px;
+  }
+
+  .brand-name {
+    font-size: 28px;
+    letter-spacing: 4px;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .order-now-btn {
+    font-size: 12px;
+    padding: 10px 25px;
+  }
+
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .mobile-menu-overlay {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .menu-card-title {
+    font-size: 24px;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .order-now-btn {
+    font-size: 11px;
+    padding: 8px 20px;
+  }
+
+  .navbar-container {
+    padding: 0 15px;
+  }
+}
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Navbar Component
+        const Navbar = () => {
+          const [scrolled, setScrolled] = useState(false);
+          const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+          useEffect(() => {
+            const handleScroll = () => {
+              setScrolled(window.scrollY > 50);
+            };
+            window.addEventListener('scroll', handleScroll);
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          const scrollToSection = (sectionId) => {
+            const element = document.getElementById(sectionId);
+            if (element) {
+              const offset = 80;
+              const elementPosition = element.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - offset;
+              
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+              setMobileMenuOpen(false);
+            }
+          };
+
+          return (
+            <nav className={`navbar navbar-fixed-top custom-navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
+              <div className="navbar-container">
+                {/* Left: Order Button */}
+                <div className="navbar-left">
+                  <button className="order-now-btn">ORDER NOW</button>
+                </div>
+
+                {/* Center: Brand */}
+                <div className="navbar-center">
+                  <a 
+                    className="navbar-brand-centered" 
+                    href="#home"
+                    onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
+                  >
+                    <div className="brand-name">GUSTO & GRIND</div>
+                    <div className="brand-subtitle">PASTA · BURGERS · FINE FUSION</div>
+                  </a>
+                </div>
+
+                {/* Right: Hamburger Menu */}
+                <div className="navbar-right">
+                  <button 
+                    className="hamburger-menu"
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label="Toggle menu"
+                  >
+                    <span className="hamburger-line"></span>
+                    <span className="hamburger-line"></span>
+                    <span className="hamburger-line"></span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile Menu Overlay */}
+              <div className={`mobile-menu-overlay ${mobileMenuOpen ? 'active' : ''}`}>
+                <button 
+                  className="close-menu"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  ✕
+                </button>
+                <ul className="mobile-menu-list">
+                  <li>
+                    <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}>
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#menu" onClick={(e) => { e.preventDefault(); scrollToSection('menu'); }}>
+                      Menu
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#story" onClick={(e) => { e.preventDefault(); scrollToSection('story'); }}>
+                      Story
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#gallery" onClick={(e) => { e.preventDefault(); scrollToSection('gallery'); }}>
+                      Gallery
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#reviews" onClick={(e) => { e.preventDefault(); scrollToSection('reviews'); }}>
+                      Reviews
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          );
+        };
+
+        // Hero Section Component
+        const HeroSection = () => {
+          return (
+            <section id="home" className="hero-section">
+              <div className="hero-overlay"></div>
+              <img 
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1920&q=80" 
+                alt="Gourmet burger and wine"
+                className="hero-image"
+              />
+              <div className="hero-content">
+                <h1 className="hero-title">
+                  The Art of the Smash.
+                  <br />
+                  The Soul of Italy.
+                </h1>
+                <button className="cta-button">ORDER ONLINE</button>
+              </div>
+            </section>
+          );
+        };
+
+        // Featured Menu Component
+        const FeaturedMenu = () => {
+          return (
+            <section id="menu" className="featured-menu-section">
+              <div className="container">
+                <h2 className="section-title">Our Signature Offerings</h2>
+                <div className="row menu-grid">
+                  <div className="col-md-6 menu-column">
+                    <div className="menu-card hand-rolled">
+                      <div className="menu-card-header">
+                        <h3 className="menu-card-title">The Hand-Rolled</h3>
+                        <div className="title-underline"></div>
+                      </div>
+                      <img 
+                        src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80" 
+                        alt="Fresh pasta"
+                        className="menu-image"
+                      />
+                      <div className="menu-card-content">
+                        <p className="menu-description">
+                          Artisanal pasta crafted daily with imported Italian flour. 
+                          From delicate agnolotti to robust pappardelle, each strand 
+                          tells the story of generations-old technique meeting modern creativity.
+                        </p>
+                        <ul className="menu-highlights">
+                          <li>Truffle Carbonara Fettuccine</li>
+                          <li>Lobster Ravioli al Limone</li>
+                          <li>Wild Mushroom Pappardelle</li>
+                          <li>Squid Ink Linguine Nero</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-md-6 menu-column">
+                    <div className="menu-card hand-smashed">
+                      <div className="menu-card-header">
+                        <h3 className="menu-card-title">The Hand-Smashed</h3>
+                        <div className="title-underline"></div>
+                      </div>
+                      <img 
+                        src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" 
+                        alt="Gourmet smash burger"
+                        className="menu-image"
+                      />
+                      <div className="menu-card-content">
+                        <p className="menu-description">
+                          Premium beef, smashed to perfection on a scorching griddle. 
+                          Crispy edges, juicy center, elevated with unexpected combinations 
+                          that honor both American tradition and Italian innovation.
+                        </p>
+                        <ul className="menu-highlights">
+                          <li>The Calabrian Smash</li>
+                          <li>Porcini & Gorgonzola Double</li>
+                          <li>Prosciutto Crisp Deluxe</li>
+                          <li>Burrata Melt Supreme</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        // About Us Component
+        const AboutUs = () => {
+          return (
+            <section id="story" className="about-section">
+              <div className="container">
+                <div className="row">
+                  <div className="col-md-10 col-md-offset-1">
+                    <h2 className="section-title">Our Story</h2>
+                    <div className="story-content">
+                      <p className="story-text">
+                        Born from an unconventional friendship between Chef Marco Bellini, 
+                        a third-generation pasta maker from Bologna, and pitmaster Jake Reynolds, 
+                        who perfected the smash burger in Brooklyn diners, Gusto & Grind represents 
+                        the beautiful collision of two culinary worlds.
+                      </p>
+                      <p className="story-text">
+                        We believe that fine dining shouldn't require pretense, and comfort food 
+                        deserves artisanal attention. Every dish that leaves our kitchen—whether 
+                        hand-rolled pasta kissed with truffle oil or a perfectly smashed burger 
+                        with imported Parmigiano—embodies our philosophy: technique, quality, 
+                        and soul matter more than category.
+                      </p>
+                      <p className="story-text highlight-text">
+                        "In Italy, we say 'La cucina piccola fa la casa grande'—the kitchen makes 
+                        the home great. Here, we've expanded that kitchen to include the best of 
+                        both our traditions."
+                      </p>
+                      <p className="story-attribution">— Chef Marco Bellini & Jake Reynolds, Co-Founders</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        // Gallery Component
+        const Gallery = () => {
+          const galleryImages = [
+            {
+              src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+              alt: 'Restaurant Interior',
+              caption: 'Rustic Elegance'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+              alt: 'Open Kitchen',
+              caption: 'Where Magic Happens'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80',
+              alt: 'Signature Pasta',
+              caption: 'Hand-Rolled Perfection'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
+              alt: 'Signature Burger',
+              caption: 'The Perfect Smash'
+            }
+          ];
+
+          return (
+            <section id="gallery" className="gallery-section">
+              <div className="container-fluid">
+                <h2 className="section-title">Gallery</h2>
+                <div className="row gallery-grid">
+                  {galleryImages.map((image, index) => (
+                    <div key={index} className="col-md-3 col-sm-6 gallery-item-wrapper">
+                      <div className="gallery-item">
+                        <img 
+                          src={image.src} 
+                          alt={image.alt}
+                          className="gallery-image"
+                        />
+                        <div className="gallery-overlay">
+                          <p className="gallery-caption">{image.caption}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        // Reviews Component
+        const Reviews = () => {
+          const reviews = [
+            {
+              name: "Sarah Chen",
+              rating: 5,
+              text: "I never thought I'd say this about a burger joint, but the attention to detail rivals the best Italian restaurants I've visited. The Calabrian Smash is pure genius.",
+              location: "New York, NY"
+            },
+            {
+              name: "Michael Torres",
+              rating: 5,
+              text: "The truffle carbonara is worth the trip alone, but don't sleep on the burgers. This place gets it—quality ingredients and skilled hands make all the difference.",
+              location: "Brooklyn, NY"
+            },
+            {
+              name: "Emma Russo",
+              rating: 5,
+              text: "As an Italian-American who grew up on Sunday gravy and backyard BBQs, this is my dream restaurant. They honor both traditions beautifully. Instant favorite.",
+              location: "Jersey City, NJ"
+            }
+          ];
+
+          return (
+            <section id="reviews" className="reviews-section">
+              <div className="container">
+                <h2 className="section-title">What Our Guests Say</h2>
+                <div className="row">
+                  {reviews.map((review, index) => (
+                    <div key={index} className="col-md-4">
+                      <div className="review-card">
+                        <div className="stars">
+                          {[...Array(review.rating)].map((_, i) => (
+                            <span key={i} className="star">★</span>
+                          ))}
+                        </div>
+                        <p className="review-text">"{review.text}"</p>
+                        <p className="review-author">— {review.name}</p>
+                        <p className="review-location">{review.location}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        // Footer Component
+        const Footer = () => {
+          return (
+            <footer className="footer">
+              <div className="container">
+                <div className="row">
+                  <div className="col-md-4">
+                    <h4 className="footer-title">Gusto & Grind</h4>
+                    <p className="footer-text">Where Italian soul meets American smash.</p>
+                  </div>
+                  <div className="col-md-4">
+                    <h4 className="footer-title">Location</h4>
+                    <p className="footer-text">
+                      247 Culinary Avenue<br />
+                      Brooklyn, NY 11201<br />
+                      (555) 867-5309
+                    </p>
+                  </div>
+                  <div className="col-md-4">
+                    <h4 className="footer-title">Hours</h4>
+                    <p className="footer-text">
+                      Tuesday - Thursday: 5 PM - 10 PM<br />
+                      Friday - Saturday: 5 PM - 11 PM<br />
+                      Sunday: 4 PM - 9 PM<br />
+                      Closed Monday
+                    </p>
+                  </div>
+                </div>
+                <div className="footer-bottom">
+                  <p>&copy; 2026 Gusto & Grind. All rights reserved.</p>
+                </div>
+              </div>
+            </footer>
+          );
+        };
+
+        // Main App Component
+        const App = () => {
+          return (
+            <div className="App">
+              <Navbar />
+              <HeroSection />
+              <FeaturedMenu />
+              <AboutUs />
+              <Gallery />
+              <Reviews />
+              <Footer />
+            </div>
+          );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>
